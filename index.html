@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel Kennedy Ibekwe | Cyber Security & Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0b0b0f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= NAVIGATION ================= */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 25px 0;
+    background: rgba(10,10,15,0.6);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at top, #1a1a2e, #0b0b0f);
+    padding-top: 60px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero span {
+    background: linear-gradient(90deg, #4da6ff, #9f5cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #bbbbbb;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #4da6ff, #9f5cff);
+    color: white;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: #222;
+}
+
+/* ================= HERO IMAGE ================= */
+
+
+.hero-image-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4da6ff, #9f5cff);
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: pulse 3s infinite alternate;
+}
+
+.hero-image {
+    position: relative;
+    width: 240px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.15);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    z-index: 10;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin-top: 25%;
+}
+
+.hero-image:hover {
+    transform: scale(1.08);
+    box-shadow: 0 35px 80px rgba(0,0,0,0.8);
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.4; }
+    100% { transform: scale(1.1); opacity: 0.6; }
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 120px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 60px;
+    font-weight: 700;
+}
+
+/* ================= ABOUT ================= */
+.about p {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #cccccc;
+    font-size: 18px;
+}
+
+/* ================= SERVICES ================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.03);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #4da6ff;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #bbbbbb;
+}
+
+/* ================= PRICING ================= */
+.pricing {
+    background: #0f0f18;
+}
+
+.price {
+    font-size: 30px;
+    margin: 20px 0;
+    background: linear-gradient(90deg, #4da6ff, #9f5cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.card ul li {
+    margin: 10px 0;
+    color: #bbb;
+}
+
+/* ================= CONTACT ================= */
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #111;
+    border: 1px solid #222;
+    color: white;
+    border-radius: 10px;
+}
+
+.contact button {
+    width: 100%;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid #222;
+    color: #777;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+    <div class="container">
+        <div class="logo">Emmanuel Kennedy Ibekwe</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="container">
+
+        <!-- Floating Profile Image -->
+        <div class="hero-image-wrapper">
+            <div class="hero-image-glow"></div>
+            <img src="man.jpg" alt="Emmanuel Kennedy Ibekwe" class="hero-image">
+            
+        </div>
+
+        <h1>Luxury Digital Solutions <br> Built with <span>Precision & Security</span></h1>
+        <p>
+            Final Year Computer Science Student offering elite Cyber Security,
+            Web Development and Data Analysis services.
+            Secure. Scalable. Sophisticated.
+        </p>
+        <div class="buttons">
+            <button class="btn btn-primary">Hire Me</button>
+            <button class="btn btn-outline">View Pricing</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about">
+    <div class="container">
+        <h2>About Emmanuel</h2>
+        <p>
+            Emmanuel Kennedy Ibekwe is a highly skilled Final Year Computer Science student
+            with advanced expertise in Cyber Security, Full Stack Development,
+            and Data Analytics. With multiple certifications in coding and secure system design,
+            he delivers world-class digital solutions for businesses and enterprises.
+        </p>
+    </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+    <div class="container">
+        <h2>Services</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Cyber Security</h3>
+                <p>Advanced penetration testing, vulnerability scanning, and enterprise-level system protection.</p>
+            </div>
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>Modern high-performance websites and scalable web applications.</p>
+            </div>
+            <div class="card">
+                <h3>Data Analysis</h3>
+                <p>Data visualization, reporting dashboards, and predictive insights.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="pricing">
+    <div class="container">
+        <h2>Pricing (CFA)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Starter</h3>
+                <div class="price">100,000 CFA</div>
+                <ul>
+                    <li>Basic Website</li>
+                    <li>Security Setup</li>
+                    <li>2 Weeks Support</li>
+                </ul>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="card">
+                <h3>Professional</h3>
+                <div class="price">250,000 CFA</div>
+                <ul>
+                    <li>Advanced Web App</li>
+                    <li>Full Security Audit</li>
+                    <li>1 Month Support</li>
+                </ul>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="card">
+                <h3>Enterprise</h3>
+                <div class="price">600,000 CFA</div>
+                <ul>
+                    <li>Custom Enterprise System</li>
+                    <li>Cloud Deployment</li>
+                    <li>3 Months Support</li>
+                </ul>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button class="btn btn-primary">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 Emmanuel Kennedy Ibekwe — Luxury Digital Solutions
+</footer>
+
+</body>
+</html>
